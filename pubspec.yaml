@@ -1,0 +1,102 @@
+name: flutter_master_bloc
+description: "Reusable Flutter starter template — BLoC architecture, go_router navigation, get_it DI, Dio networking, session management, and a shared widget/theme library."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # ── State management ──────────────────────────────────────────────────────
+  # flutter_bloc re-exports `bloc`, but `bloc` is listed explicitly so pure-Dart
+  # unit tests (and the BlocObserver in lib/app/) can import it directly.
+  flutter_bloc: ^9.1.1
+  bloc: ^9.2.1
+  equatable: ^2.1.0            # value equality for every Event/State class
+
+  # ── Dependency injection ──────────────────────────────────────────────────
+  get_it: ^9.2.1               # app-lifetime singletons (services + repositories)
+
+  # ── Navigation ────────────────────────────────────────────────────────────
+  go_router: ^17.3.0           # declarative routing + redirect-based auth guard
+
+  # ── Networking ────────────────────────────────────────────────────────────
+  dio: ^5.9.2
+  # PINNED BELOW 7.1.0 ON PURPOSE — do not bump without reading this.
+  # connectivity_plus 7.1.0+ calls `NWPath.isUltraConstrained` (satellite
+  # detection) in PathMonitorConnectivityProvider.swift. That symbol only
+  # exists in the iOS 26 SDK, and its `#available(iOS 26.0, *)` guard is a
+  # RUNTIME check — the symbol must still resolve at compile time. On any
+  # Xcode older than 26.1.1 the iOS build fails with:
+  #   Value of type 'NWPath' has no member 'isUltraConstrained'
+  # Once you're on Xcode 26.1.1+, change this back to `^7.3.1` to pick up the
+  # iOS serial-queue crash fix and the Android broadcast-receiver flag fix.
+  connectivity_plus: '>=7.0.0 <7.1.0'
+
+  # ── Local persistence ─────────────────────────────────────────────────────
+  shared_preferences: ^2.5.5
+  flutter_secure_storage: ^10.3.1
+
+  # ── UI ────────────────────────────────────────────────────────────────────
+  iconsax: ^0.0.8
+  cached_network_image: ^3.4.1
+
+  # ── Media & device ────────────────────────────────────────────────────────
+  image_picker: ^1.2.3
+  url_launcher: ^6.3.2
+  package_info_plus: ^10.1.0
+
+  # Native launch splash (paired with FlutterNativeSplash.preserve/remove in main.dart)
+  flutter_native_splash: ^2.4.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  bloc_test: ^10.0.0           # `blocTest(...)` harness for bloc unit tests
+  mocktail: ^1.0.5             # null-safe mocks, no codegen
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+# Run `dart run flutter_launcher_icons` after dropping your app icon at the
+# path below. See README.md → "Start a new project from this template".
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  image_path: "assets/images/app_logo.png"
+  remove_alpha_ios: true
+  background_color_ios: "#FFFFFF"
+  min_sdk_android: 24
+  web:
+    generate: false
+  windows:
+    generate: false
+  macos:
+    generate: false
+
+# Native launch-screen generator. Re-run after any change:
+#   dart run flutter_native_splash:create
+# TODO: once you have a logo asset, drop it at assets/images/splash_logo.png
+# and uncomment the `image:` lines below (keep the two hex colors in sync
+# with AppColors.primaryColor / primaryColorDark if you re-theme the app).
+flutter_native_splash:
+  color: "#2F54EB"
+  color_dark: "#1935A6"
+  # image: assets/images/splash_logo.png
+  # image_dark: assets/images/splash_logo.png
+  android_12:
+    color: "#2F54EB"
+    color_dark: "#1935A6"
+    # image: assets/images/splash_logo.png
+    # image_dark: assets/images/splash_logo.png
+  web: false
